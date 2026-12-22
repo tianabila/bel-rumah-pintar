@@ -102,6 +102,10 @@ void loop() {
     digitalWrite(BUZZER_PIN, NYALA);
     delay(400);
     digitalWrite(BUZZER_PIN, MATI);
+    delay(100);
+    digitalWrite(BUZZER_PIN, NYALA);
+    delay(150);
+    digitalWrite(BUZZER_PIN, MATI);
   }
   sebelumnya = disentuh;
   delay(50);

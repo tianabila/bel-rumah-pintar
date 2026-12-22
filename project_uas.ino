@@ -33,6 +33,7 @@ const char HALAMAN[] PROGMEM = R"rawliteral(
     <h1>BEL RUMAH PINTAR</h1>
     <div id="status">Menunggu tamu...</div>
     <p>Total bel ditekan: <b id="jumlah">0</b></p>
+<button onclick="fetch('/reset')">Reset</button>
   </div>
   <script>
     let terakhir = null, timer;
@@ -85,6 +86,7 @@ void setup() {
 
   server.on("/", []() { server.send_P(200, "text/html", HALAMAN); });
   server.on("/status", []() { server.send(200, "text/plain", String(jumlahTamu)); });
+  server.on("/reset", []() { jumlahTamu = 0; server.send(200, "text/plain", "OK"); });
   server.begin();
   Serial.println("Bel siap!");
 }
